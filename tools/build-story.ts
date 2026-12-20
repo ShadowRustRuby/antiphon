@@ -159,7 +159,7 @@ const names = (await readdir(out, { recursive: true })).map(String).sort();
 if (names.join() !== WANTED.join()) leaks.push(`the folder holds ${names.join(', ')}; wanted exactly ${WANTED.join(', ')}`);
 const LEAK = /\/home\/|\/Users\/|file:\/\/|127\.0\.0\.1|localhost|fonts\.googleapis|gstatic|sourceMappingURL|xi-api-key|API_KEY|sk-[A-Za-z0-9]{20}|googlemail|gmail|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z]{2,}|@\/|\.jsonl|memory-[ab]|knowledge-[ab]|forgotten-[ab]|runs\/|sight\//;
 // (the only addresses on other hosts allowed are the credits' links and the ones three.js names in its own comments and messages)
-const HOSTS = /^https?:\/\/(threejs\.org|www\.w3\.org\/|creativecommons\.org\/licenses\/by\/3\.0|github\.com\/sfzinstruments\/SalamanderGrandPiano)/;
+const HOSTS = /^https?:\/\/(threejs\.org|www\.w3\.org\/|creativecommons\.org\/licenses\/by\/3\.0|github\.com\/sfzinstruments\/SalamanderGrandPiano|github\.com\/ShadowRustRuby\/antiphon$)/;
 const LIBRARY_HOSTS = /^https?:\/\/(github\.com\/mrdoob|jcgt\.org|en\.wikipedia\.org|www\.khronos\.org|registry\.khronos\.org|iquilezles\.org|blog\.selfshadow\.com|www\.unrealengine\.com|learnopengl\.com|momentsingraphics\.de|developer\.mozilla\.org|bugs\.chromium\.org|crbug\.com|bugs\.webkit\.org|graphicrants\.blogspot\.com|advances\.realtimerendering\.com|google\.github\.io|whatwg\.org)/;
 const sizes: string[] = [];
 let bytes = 0;
