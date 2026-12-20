@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antiphon: two minds learn to sing to each other</title>
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Two minds live as lights in a garden and can only sing to each other, on three voices, each hearing the other blurred. Watch them find their first words.">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="story.css?v=4bc347cbb5">
+</head>
+<body class="story">
+    <div id="scene"></div>
+
+    <header class="top">
+        <h1>Antiphon</h1>
+        <p id="where"></p>
+    </header>
+
+    <!-- what this is, before anything plays: the sound and the play begin from its button -->
+    <section id="intro" class="card" aria-labelledby="intro-title">
+        <h2 id="intro-title">Antiphon</h2>
+        <p class="lead">Two minds live as lights in a walled garden. They cannot speak. Each can only sing, on three voices (a dove and two songbirds), and each hears the other blurred, more so the further apart they are.</p>
+        <p>Watch them find words: a sound both say alike, often enough, beside the same kind of thing, becomes a word, and what it names answers when it is sung.</p>
+        <p id="intro-minds"></p>
+        <p id="intro-names"></p>
+        <p>Now and then a voice “from above” speaks to them in plain words: that is Phil Rust, who made the garden.</p>
+        <p class="small">Over each light: its latest thought, and what it sang with what that meant, in brackets. Down the left: every thought, turn by turn.</p>
+        <button id="begin" type="button" class="begin">Begin</button>
+        <p class="small">With sound: the beings’ voices, the garden, and later a piano.</p>
+    </section>
+
+    <!-- when the last turn has played -->
+    <section id="outro" class="card" hidden aria-labelledby="outro-title">
+        <h2 id="outro-title">The end of the run, so far</h2>
+        <p id="outro-said" class="lead"></p>
+        <div class="pair"><button id="again" type="button">Watch again</button><button id="every" type="button">Every turn</button></div>
+    </section>
+
+    <dialog id="words-sheet" class="sheet words">
+        <div id="vocab" class="vocab">
+            <h2>Their words</h2>
+            <p id="vocab-said" class="small"></p>
+            <div class="words-scroll">
+                <table>
+                    <thead><tr><th>Concept</th><th>The first</th><th>The second</th></tr></thead>
+                    <tbody id="vocab-rows"></tbody>
+                </table>
+            </div>
+        </div>
+        <button id="words-close" type="button">Close</button>
+    </dialog>
+
+    <aside class="chat" id="narration">
+        <h2>Their thoughts, turn by turn</h2>
+        <p class="small"><span class="dot a"></span>the first <span class="dot b"></span>the second <span class="dot above"></span>from above</p>
+        <div id="stream" class="stream" tabindex="0" aria-label="Each being's thought of each turn, and words from above"></div>
+    </aside>
+    <button id="narration-toggle" class="narration-toggle" type="button" aria-controls="narration" aria-expanded="false">Thoughts</button>
+
+    <footer class="bar">
+        <div class="row">
+            <button id="play" type="button">Play</button>
+            <button id="step" type="button">One turn</button>
+            <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Which turn">
+            <select id="chapters" aria-label="Chapters"><option value="">Chapters</option></select>
+        </div>
+        <div class="row">
+            <select id="reading" aria-label="How much to play" title="Key moments plays the stretches round each landmark; Every turn plays them all"><option value="key">Key moments</option><option value="every">Every turn</option></select>
+            <select id="pace" aria-label="Pace" title="How long each turn is held, to read"><option value="unhurried">Unhurried</option><option value="steady" selected>Steady</option><option value="swift">Swift</option></select>
+            <label class="small"><input id="follow" type="checkbox" checked> Follow</label>
+            <label class="small"><input id="bubbles" type="checkbox" checked> Bubbles</label>
+            <button id="blob-words" class="words-button" type="button" title="Their words: the dictionary the two have made, as of the turn shown"><b id="blob-words-count">0</b> <span id="words-label">words</span></button>
+            <span class="loud" title="The beings’ voices"><span aria-hidden="true">voices</span><input id="loud" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="How loud the beings’ voices are"></span>
+            <span class="loud" title="The garden’s own sounds"><span aria-hidden="true">garden</span><input id="garden-loud" type="range" min="0" max="1" step="0.05" value="0.2" aria-label="How loud the garden’s own sounds are"></span>
+            <a class="about" href="credits.txt">About</a>
+        </div>
+    </footer>
+
+    <script type="module" src="story.js?v=961e46d6b8"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antiphon</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="scene"></div>
+
+    <header class="top">
+        <h1>Antiphon</h1>
+        <p id="where"></p>
+        <p id="pointed"></p>
+    </header>
+
+    <!-- their words: a sheet opened from the little table at the foot of the page (the two beings' own thoughts are in the bubbles down the left) -->
+    <dialog id="words-sheet" class="sheet words">
+        <div id="vocab" class="vocab">
+            <h2>Their words</h2>
+            <p id="vocab-said" class="small"></p>
+            <div class="words-scroll">
+                <table>
+                    <thead><tr><th>Concept</th><th>The first</th><th>The second</th></tr></thead>
+                    <tbody id="vocab-rows"></tbody>
+                </table>
+            </div>
+        </div>
+        <button id="words-close" type="button">Close</button>
+    </dialog>
+
+    <footer class="bar">
+        <button id="play" type="button">Play</button>
+        <button id="step" type="button">One turn</button>
+        <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Which turn">
+        <label class="small"><input id="follow" type="checkbox" checked> Follow the beings</label>
+        <label class="small" title="Each being's thought, and what it sang with what it meant, in flat bubbles over it"><input id="bubbles" type="checkbox" checked> Bubbles</label>
+    </footer>
+
+    <!-- the garden's controls: how many turns are run and by whose minds, and how loud things are, for the watcher and for the beings -->
+    <!-- Phil's words to the beings, from above (6 December 2026: "can you make a chat screen in the top left of the screen for me to post to it") -->
+    <!-- each being's ways: a small light with their number, which opens a sheet of them -->
+    <div class="blobs">
+        <button id="blob-a" class="blob a" type="button"><b id="blob-a-count">0</b><i>ways</i></button>
+        <button id="blob-b" class="blob b" type="button"><b id="blob-b-count">0</b><i>ways</i></button>
+        <button id="blob-words" class="blob words" type="button" title="Their words: the dictionary the two have made"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5h18M3 14.5h18M10 4v16" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><i><b id="blob-words-count">0</b> words</i></button>
+    </div>
+    <dialog id="ways-sheet" class="sheet">
+        <h2 id="ways-title"></h2>
+        <p id="ways-about" class="small"></p>
+        <ol id="ways-list"></ol>
+        <button id="ways-close" type="button">Close</button>
+    </dialog>
+
+    <aside class="chat">
+        <h2>Their thoughts, turn by turn</h2>
+        <p class="small"><span class="dot a"></span>the first <span class="dot b"></span>the second <span class="dot above"></span>you, from above</p>
+        <div id="stream" class="stream" tabindex="0" aria-label="Each being's thought of each turn, and words from above"></div>
+        <div id="chat-said" class="chat-said"></div>
+        <textarea id="chat-words" rows="3" maxlength="600" placeholder="What you say is told to them in plain words, as the garden tells them things."></textarea>
+        <div class="chat-row">
+            <select id="chat-to" aria-label="To whom">
+                <option value="a">to the first</option>
+                <option value="b">to the second</option>
+                <option value="both">to both</option>
+            </select>
+            <button id="chat-send" type="button">Say it</button>
+        </div>
+        <p id="chat-status" class="small"></p>
+    </aside>
+
+    <aside class="menu">
+        <h2>The garden’s controls</h2>
+        <!-- about how many tokens the run's minds have used: the figure is said on pointing at it (Phil, 9 December 2026: "a little (T) in a circle at the top right of the control box with a hover for the number") -->
+        <span id="tokens" class="token-mark" tabindex="0" role="img" aria-label="Tokens used by their minds">T</span>
+
+        <label class="line">Run <input id="run-name" type="text" maxlength="40" spellcheck="false"></label>
+        <label class="line" title="The first being’s mind">B1 <select id="mind-a" aria-label="The first being’s mind"></select></label>
+        <label class="line" title="The second being’s mind">B2 <select id="mind-b" aria-label="The second being’s mind"></select></label>
+        <!-- how many to run; while they are being run it runs down as they are used up -->
+        <label class="line" title="How many turns (or moments) to run. While they are being run, this runs down as they are used up.">Turns <input id="turns" type="range" min="1" max="200" step="1" value="10"><output id="turns-said" for="turns">10</output></label>
+        <!-- Phil, 9 December 2026: "Can we allow them to run without turns if they have two agents (in one body)" -->
+        <label class="tick" title="Without turns: each being is a listener (the youngest) and a forebrain (the mind chosen above); time passes in moments, and both may act in the same one"><input id="live" type="checkbox"> Moment turns</label>
+        <!-- Phil, 11 December 2026: a mind may be given the picture of what its being's eyes saw, and can look at nothing else -->
+        <label class="tick" title="Real sight: a being that opens its eyes is given the picture of what it saw, at its next turn, as well as the words. Its mind can look at that one picture and at nothing else on this machine."><input id="eyes" type="checkbox"> Real sight</label>
+        <div class="pair"><button id="go" type="button">Run them</button><button id="stop" type="button">Stop</button></div>
+        <p id="run-status" class="small" role="status"></p>
+
+        <!-- how loud things are for the watcher: the beings' voices beside a small light, the garden's own sounds beside a small tree -->
+        <div class="line rule">
+            <span id="vol-beings" class="mini-blob" title="The beings’ voices, for you"></span><input id="loud" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="The beings’ voices, for you">
+            <svg class="mini" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="The garden’s sounds, for you"><title>The garden’s sounds, for you</title><path d="M12 2.5 6.5 10h3L5 16h5.5v5h3v-5H19l-4.5-6h3z" fill="#7fbf6a"/></svg><input id="garden-loud" type="range" min="0" max="1" step="0.05" value="0.2" aria-label="The garden’s sounds, for you">
+        </div>
+        <!-- for the beings: how loud the garden's own sounds are to them, and the record on the turntable -->
+        <label class="line" title="How loud the garden’s own sounds are to the two beings. Gentle by default; a change takes hold at their next turn."><span class="tiny">they hear</span><input id="ambient" type="range" min="0" max="1" step="0.05" value="0.4"><span id="ambient-value" class="tiny"></span></label>
+        <label class="line" title="The record on the turntable"><svg class="mini" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#15130f" stroke="#e7c06a" stroke-width="1.2"/><circle cx="12" cy="12" r="3.2" fill="#c94a3a"/><circle cx="12" cy="12" r="0.9" fill="#f1ead8"/></svg><select id="record" aria-label="The record on the turntable"><option value="ode">Ode to Joy</option><option value="elise">Für Elise</option></select></label>
+    </aside>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

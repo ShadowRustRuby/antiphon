@@ -1,0 +1,200 @@
+{
+  "floors": [
+    {
+      "id": "ground",
+      "storey": 0
+    }
+  ],
+  "rooms": [
+    {
+      "id": "garden",
+      "floor": "ground",
+      "bay": -1,
+      "outdoor": true,
+      "at": [
+        0,
+        0
+      ],
+      "size": [
+        6,
+        18
+      ],
+      "path": -1,
+      "cross": 0.2,
+      "things": [
+        {
+          "id": "potting-bench",
+          "kind": "potting",
+          "x": -3.6,
+          "z": -2.1,
+          "ry": 1.5708
+        },
+        {
+          "id": "potato-bed",
+          "kind": "vegbed",
+          "x": 0.7,
+          "z": -1.85
+        },
+        {
+          "id": "pool",
+          "kind": "pool",
+          "x": -1,
+          "z": 0.2
+        },
+        {
+          "id": "anemones",
+          "kind": "anemones",
+          "x": -3.5,
+          "z": 3.1,
+          "w": 4,
+          "ry": 1.5708
+        },
+        {
+          "id": "reading-bench",
+          "kind": "bench",
+          "x": 0.85,
+          "z": 2,
+          "ry": -1.5708,
+          "paper": "The Harvester",
+          "seat": {
+            "x": -0.3,
+            "turn": 0.85,
+            "pitch": -0.62
+          }
+        },
+        {
+          "id": "lavender",
+          "kind": "lavender",
+          "x": -1,
+          "z": 3.7,
+          "w": 4.4
+        },
+        {
+          "id": "magnolia",
+          "kind": "magnolia",
+          "x": -2.6,
+          "z": 8.5
+        },
+        {
+          "id": "bamboo",
+          "kind": "bamboo",
+          "x": -3.35,
+          "z": 6
+        },
+        {
+          "id": "rose-arch",
+          "kind": "rosearch",
+          "x": -1,
+          "z": 6.5
+        },
+        {
+          "id": "glasshouse",
+          "kind": "glasshouse",
+          "x": -2.8,
+          "z": 11.6
+        },
+        {
+          "id": "apple-tree",
+          "kind": "appletree",
+          "x": 0.55,
+          "z": 11.4
+        },
+        {
+          "id": "sundial",
+          "kind": "sundial",
+          "x": -1,
+          "z": 12.9
+        },
+        {
+          "id": "meadow",
+          "kind": "meadow",
+          "x": 0.57,
+          "z": 13.75,
+          "w": 1.7,
+          "d": 2.2
+        },
+        {
+          "id": "beehive",
+          "kind": "beehive",
+          "x": -3.3,
+          "z": 14.1,
+          "ry": 0.6,
+          "visits": [
+            [
+              -1.85,
+              5.2
+            ],
+            [
+              -0.15,
+              3
+            ],
+            [
+              0.57,
+              13.6
+            ],
+            [
+              -1.85,
+              2.4
+            ],
+            [
+              0.4,
+              14.3
+            ]
+          ]
+        },
+        {
+          "id": "bench",
+          "kind": "bench",
+          "x": -1,
+          "z": 14.35,
+          "ry": 3.1416,
+          "seat": {
+            "x": 0,
+            "turn": 0,
+            "pitch": -0.12
+          }
+        },
+        {
+          "id": "daisies",
+          "kind": "daisies",
+          "x": 0,
+          "z": 0,
+          "decor": true,
+          "n": 300,
+          "patches": [
+            [
+              0.1,
+              1.1,
+              1.3,
+              9.6
+            ],
+            [
+              -3.8,
+              5.6,
+              -1.75,
+              9.4
+            ],
+            [
+              -3.8,
+              -1.3,
+              -1.7,
+              -0.6
+            ],
+            [
+              -0.3,
+              8.6,
+              1.4,
+              10
+            ],
+            [
+              -3.8,
+              13.4,
+              -2.1,
+              14.8
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

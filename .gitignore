@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# runs made here are your own; only the run the story tells is kept, and of it only its events and thoughts
+runs/*
+!runs/leviticus/
+runs/leviticus/*
+!runs/leviticus/events.jsonl
+!runs/leviticus/thoughts.jsonl

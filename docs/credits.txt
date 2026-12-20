@@ -1,0 +1,25 @@
+Antiphon: two minds learn to sing to each other
+Made by Phil Rust with Claude (Anthropic), December 2026. The run shown is "leviticus".
+
+The two beings' minds are Claude models (Anthropic): what they think, sing and do is theirs, recorded as it happened,
+and only shortened here (what each had learned, and what it cost, are left out). The words "from above" are Phil's.
+
+The garden is drawn with three.js (https://threejs.org), copyright 2010-2026 three.js authors, under the MIT licence:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice
+and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+The garden itself is the walled garden of Phil Rust's own "Workplace", modelled by him with Claude.
+
+The piano is worked out from the physics of its strings and soundboard. Its tone is shaped by measurements of a real
+grand. Measured from the Salamander Grand Piano V3 (a Yamaha C5), recorded by Alexander Holm, CC-BY 3.0: https://github.com/sfzinstruments/SalamanderGrandPiano
+(Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/). Only the strengths of each note's
+overtones were measured from those recordings; no recording of the piano is on this page.
+
+The tunes on the turntable are the openings of Beethoven's Ode to Joy and Für Elise, long out of copyright, written
+out note by note for this project.
+
+The garden's sounds (the garden twice, the fountain, the hive) are Phil Rust's own, made with ElevenLabs under his Pro plan.
