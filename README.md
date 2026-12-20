@@ -40,6 +40,8 @@ bunx tsc --noEmit
 
 ## About the minds
 
+How the garden reaches a mind, how that is signed in and what it costs, with pictures, is in [ARCHITECTURE.md](ARCHITECTURE.md). In one line: the minds run through the ordinary `claude` program on its owner's Claude subscription; the Anthropic API, MCP and anything billed by use are outside the scope of this experiment.
+
 Anyone can replay a run, watch the story and rebuild the page: none of that needs a model.
 
 Running new turns is another matter. Each being's mind is a Claude model, and `src/mind.ts` runs it through an inference tool that is not part of this repository: a small program, kept with its author's own tooling, that runs the model with no tools at all and hands back its answer as JSON. Without it, the minds `fast`, `standard` and `smart` (Claude models, youngest to eldest) and `local` (a model run on the same machine, through the same tool) cannot be used. If you have a program of your own that takes the same arguments and answers the same way, point `INFERENCE_TOOL` at it; `src/mind.ts` shows exactly what it is sent and what it must send back.
