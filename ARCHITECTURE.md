@@ -12,7 +12,7 @@ This page says how the garden and the two minds are joined, where the minds' thi
 ## One turn, from the garden to a mind and back
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph machine["One machine"]
         world["The garden<br/>src/world.ts<br/>rules, things, hearing"]
         run["A run<br/>src/run.ts or src/live.ts"]
